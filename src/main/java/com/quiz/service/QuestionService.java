@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import com.quiz.dao.QuestionRepository;
@@ -40,9 +41,10 @@ public class QuestionService {
 		return new ResponseEntity<>(new ArrayList<>(),HttpStatus.BAD_REQUEST);
 	}
 
-	public String addQuestions(Questions question) {
+	//add question
+	public ResponseEntity<String> addQuestions(Questions question) {
 		questionRepo.save(question);
-		return "success";
+		return new ResponseEntity<String>("success",HttpStatus.CREATED);
 	}
 	
 	public void deleteQuestionsById(Integer id) {
